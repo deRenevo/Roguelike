@@ -1,0 +1,5 @@
+set(PROJECT_NAME Roguelike)
+set(DEFAULT_PROJECT_NAME Engine App)
+
+set(IS_ENGINE_LOG 1)
+set(IS_GAME_LOG 1)

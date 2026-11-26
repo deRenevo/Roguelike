@@ -6,6 +6,8 @@
 
 #include <memory>
 
+#include "Core/Log/LogMacros.h"
+
 class ORenderComponent;
 struct FBox2D;
 

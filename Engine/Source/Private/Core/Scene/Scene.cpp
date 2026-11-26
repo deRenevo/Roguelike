@@ -118,7 +118,6 @@ void OScene::AddActorToScene(std::unique_ptr<AActor> actor)
 {
 	if (!actor)
 	{
-		printf("Error: trying to add nullptr actor to scene\n");
 		return;
 	}
 

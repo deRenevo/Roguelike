@@ -55,7 +55,7 @@ void APawn::SetupPlayerInputComponent(InputManager& inputManager)
 	//Test system using Instance class Input manager 
 }
 
-void APawn::SubscribeKey(KeyboardKey key, EInputType inputType, const std::function<void()>& callback)
+void APawn::SubscribeKey(const KeyboardKey key, const EInputType inputType, const std::function<void()>& callback)
 {
 	InputHandlers.push_back(InputManager::GetInstance().SubscribeKey(key, inputType, callback));
 }

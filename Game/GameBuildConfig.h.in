@@ -1,0 +1,6 @@
+// Copyright deRenevo. All rights reserved.
+
+#pragma once
+#define PROJECT_NAME "@PROJECT_NAME@"
+
+#cmakedefine IS_GAME_LOG

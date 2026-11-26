@@ -2,6 +2,9 @@
 
 #pragma once
 
+#include "EngineBuildConfig.h"
+#include "Core/Log/LogMacros.h"
+
 #include <memory>
 
 class OScene;
@@ -25,7 +28,7 @@ public:
 
 	static OEngine& GetInstance();
 
-	virtual void Ini(std::unique_ptr<OScene> scene);
+	virtual void Ini(std::unique_ptr<OScene> scene, const std::string& projectName = DEFAULT_PROJECT_NAME);
 
 	virtual void Stop();
 

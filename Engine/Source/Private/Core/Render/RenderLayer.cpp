@@ -22,7 +22,6 @@ void RRenderLayer::Render(const FBox2D& cameraViewBox)
 		{
 			if (!Component)
 			{
-				printf("Critical error component is nullptr\n");
 				return;
 			}
 
@@ -41,13 +40,11 @@ void RRenderLayer::AddComponent(ORenderComponent* component)
 {
 	if (!component)
 	{
-		printf("Error component is nullptr\n");
 		return;
 	}
 
 	if (AllRenderComponents.size() >= static_cast<size_t>(UINT32_MAX))
 	{
-		printf("Error adding component to draw list because index is overflow!\n");
 		return;
 	}
 
@@ -79,7 +76,6 @@ void RRenderLayer::RemoveComponent(const ORenderComponent* component)
 {
 	if (!component)
 	{
-		printf("Error component is nullptr\n");
 		return;
 	}
 

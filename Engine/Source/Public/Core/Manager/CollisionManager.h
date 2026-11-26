@@ -21,7 +21,6 @@ public:
 		const uint32 Size = static_cast<uint32>(CollisionComponents.size()); 
 		if (Size == UINT32_MAX)
 		{
-			printf("[ERROR]Size is overflow in collision component list\n");
 			return;
 		}
 		
@@ -33,7 +32,6 @@ public:
 	{
 		if (collisionComponent->GetRegistryIndex() == UINT32_MAX)
 		{
-			printf("[CRITICAL ERROR] Collision nor remove because component not authorized\n");
 			return;
 		}
 		

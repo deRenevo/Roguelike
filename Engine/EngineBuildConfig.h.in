@@ -1,0 +1,6 @@
+// Copyright deRenevo. All rights reserved.
+
+#pragma once
+#define DEFAULT_PROJECT_NAME "@DEFAULT_PROJECT_NAME@"
+
+#cmakedefine IS_ENGINE_LOG

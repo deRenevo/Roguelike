@@ -47,7 +47,6 @@ void TaskQueueManager::Enqueue(ETaskQueueType taskType, const std::function<void
 		MainQueueTaskFunctions.push(task);
 		break;
 	}
-
 	case ETaskQueueType::Worker:
 	{
 		std::lock_guard Lock(WorkerTasksMutex);
@@ -55,10 +54,8 @@ void TaskQueueManager::Enqueue(ETaskQueueType taskType, const std::function<void
 		WorkerConditionVariable.notify_one();
 		break;
 	}
-
 	default:
 	{
-		std::printf("Error task type %i\n", taskType);
 		break;
 	}
 	}

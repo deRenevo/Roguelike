@@ -38,7 +38,6 @@ void APlayerController::Possess(APawn* pawn)
 	PlayerPawn = pawn;
 	if (!pawn)
 	{
-		printf("error Pawn is nullptr");
 		return;
 	}
 

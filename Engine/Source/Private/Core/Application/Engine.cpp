@@ -17,14 +17,14 @@ OEngine& OEngine::GetInstance()
 	return Engine;
 }
 
-void OEngine::Ini(std::unique_ptr<OScene> scene)
+void OEngine::Ini(std::unique_ptr<OScene> scene, const std::string& projectName)
 {
 	const int8 Monitor = GetCurrentMonitor();
 	const int32 ScreenWidth = GetMonitorWidth(Monitor);
 	const int32 ScreenHeight = GetMonitorHeight(Monitor);
 
 	SetConfigFlags(FLAG_FULLSCREEN_MODE);
-	InitWindow(ScreenWidth, ScreenHeight, "Roguelike");
+	InitWindow(ScreenWidth, ScreenHeight, projectName.c_str());
 	SetTargetFPS(120); //then edit in settings
 	SetExitKey(0);
 

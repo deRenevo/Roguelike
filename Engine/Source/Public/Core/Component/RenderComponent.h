@@ -46,7 +46,6 @@ public:
 	{
 		if (index == UINT32_MAX)
 		{
-			printf("index is not correct\n");
 			return;
 		}
 		RegistryRenderIndex = index;

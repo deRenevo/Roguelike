@@ -1,4 +1,4 @@
-﻿cmake_minimum_required(VERSION 3.21)
+﻿cmake_minimum_required(VERSION 3.23)
 
 project(Roguelike)
 
@@ -26,6 +26,8 @@ FetchContent_Declare(
 )
 
 FetchContent_MakeAvailable(raylib)
+
+include(${CMAKE_CURRENT_SOURCE_DIR}/BuildSettings.cmake)
 
 add_subdirectory(Engine)
 add_subdirectory(Game)

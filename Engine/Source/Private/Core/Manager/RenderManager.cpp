@@ -39,25 +39,21 @@ void RenderManager::AddLayer(std::unique_ptr<RRenderLayer> renderLayer, uint8 la
 {
 	if (renderLayer == nullptr)
 	{
-		printf("Error render layer with %i index is nullptr\n", layerIndex);
 		return;
 	}
 
 	if (renderLayer->GetIsActiveRenderLayer())
 	{
-		printf("Error render layer with %i index is already active\n", layerIndex);
 		return;
 	}
 
 	if (layerIndex > 256)
 	{
-		printf("Error render layer with %i index is out of range\n", layerIndex);
 		return;
 	}
 
 	if (AllRenderLayers[layerIndex] != nullptr)
 	{
-		printf("Error render layer with %i index it`s exist\n", layerIndex);
 		return;
 	}
 
@@ -78,13 +74,11 @@ void RenderManager::RemoveLayer(RRenderLayer* renderLayer)
 {
 	if (renderLayer == nullptr)
 	{
-		printf("Error render layer is nullptr\n");
 		return;
 	}
 
 	if (!renderLayer->GetIsActiveRenderLayer())
 	{
-		printf("Error render layer with %i index is not active layer\n", renderLayer->GetRenderLayerIndex());
 		return;
 	}
 
@@ -92,13 +86,11 @@ void RenderManager::RemoveLayer(RRenderLayer* renderLayer)
 
 	if (AllRenderLayers[LayerIndex] == nullptr)
 	{
-		printf("Error render layer in array with %i index is nullptr\n", LayerIndex);
 		return;
 	}
 
 	if (AllRenderLayers[LayerIndex].get() != renderLayer)
 	{
-		printf("Error render layer with %i index not equal in array\n", LayerIndex);
 		return;
 	}
 
@@ -113,22 +105,17 @@ void RenderManager::AddComponent(ORenderComponent* component, const uint8 layer)
 {
 	if (!component)
 	{
-		printf("Error render component is nullptr\n");
 		return;
 	}
 
 	if (AllRenderLayers[layer] == nullptr)
 	{
-		printf("Error render layer with %i index is nullptr\n", layer);
-
 		if (AllRenderLayers[64] != nullptr)
 		{
-			printf("Error render layer with %i index is nullptr. Before component added to %i layer\n", layer, 64);
 			AllRenderLayers[64]->AddComponent(component);
 			return;
 		}
 
-		printf("Critical error Render layer with %i index is nullptr\n", 64);
 		return;
 	}
 
@@ -139,13 +126,11 @@ void RenderManager::RemoveComponent(const ORenderComponent* component) const
 {
 	if (component == nullptr)
 	{
-		printf("Error render component is nullptr\n");
 		return;
 	}
 
 	if (AllRenderLayers[component->GetRenderLayer()] == nullptr)
 	{
-		printf("Error render layer with %i index is nullptr\n", component->GetRenderLayer());
 		return;
 	}
 
