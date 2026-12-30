@@ -7,11 +7,11 @@
 template <typename... Args>
 class MulticastDelegate
 {
-	uint64 UId = 0;
+	u32 UId = 0;
 
 	struct FIdCallBack
 	{
-		uint64 Id = 0;
+		u32 Id = 0;
 		std::function<void(Args...)> Callback;
 	};
 
@@ -20,7 +20,7 @@ class MulticastDelegate
 public:
 	FMulticastDelegateHandle Add(std::function<void(Args...)> callback)
 	{
-		uint64 Id = ++UId;
+		u32 Id = ++UId;
 		DelegateCallbacks.push_back({Id, callback});
 		return {Id, this};
 	}

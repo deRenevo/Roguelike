@@ -60,7 +60,7 @@ void SceneManager::Tick(const float deltaTime)
 
 	for (const auto& Hud : HUDViewport)
 	{
-		if (!Hud) continue;;
+		if (!Hud) continue;
 		Hud->DoTick(deltaTime);
 	};
 }
@@ -74,7 +74,7 @@ void SceneManager::Draw()
 
 	for (const auto& Hud : HUDViewport)
 	{
-		if (!Hud) continue;;
+		if (!Hud) continue;
 		Hud->DoDraw();
 	}
 }

@@ -15,7 +15,6 @@ class OGameMode : public OObject
 	std::function<APlayerController*()> ControllerClass;
 
 public:
-	OGameMode() = default;
 	explicit OGameMode(const std::function<APlayerController*()>& controllerClass);
 	OGameMode(const std::function<APlayerController*()>& controllerClass, const std::function<APawn*()>& pawnClass);
 

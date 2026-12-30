@@ -2,12 +2,14 @@
 
 #pragma once
 
+#include "Core/Math/BasicTypes.h"
+
 #include <raylib.h>
 #include <string>
 
 struct FTextStyle 
 {
-	int FontSize = 24;
+	i32 FontSize = 24;
 	Color TextColor = RAYWHITE;
 };
 
@@ -45,7 +47,7 @@ struct FRichTextSegmentStyle
 {
     std::string Text = " ";
     Color TextColor =  RAYWHITE;
-    int TextSize = 24;
+    i32 TextSize = 24;
 };
 
 enum class EWidgetVerticalAlignment 

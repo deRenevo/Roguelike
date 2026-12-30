@@ -10,7 +10,7 @@ class OCollisionComponent : public OSceneComponent
 {
 	FVector2D Size = FVector2D::ZeroVector;
 	FVector2D Alignment = FVector2D::ZeroVector;
-	uint32 RegistryIndex = UINT32_MAX;
+	u32 RegistryIndex = UINT32_MAX;
 
 	bool bIsCollidingOldFrame = false;
 	bool bIsColliding = false;
@@ -57,7 +57,7 @@ public:
 		bIsStatic = isStatic;
 	}
 	
-	void SetRegistryIndex(const uint32& registryIndex)
+	void SetRegistryIndex(const u32& registryIndex)
 	{
 		RegistryIndex = registryIndex;
 	}
@@ -95,7 +95,7 @@ public:
 		return bIsStatic;
 	}
 	
-	uint32 GetRegistryIndex() const
+	u32 GetRegistryIndex() const
 	{
 		return RegistryIndex;
 	}

@@ -5,7 +5,8 @@
 #include <ios>
 #include <sstream>
 
-void DrawUtility::DrawTextWithOneColor(const char* text, int32 posX, int32 posY, const int32 fontSize, Color const textColor, const bool bIsCenter)
+void DrawUtility::DrawTextWithOneColor(const char* text, i32 posX, i32 posY, const i32 fontSize, Color const textColor, const bool 
+bIsCenter)
 {
 	if (bIsCenter)
 	{
@@ -16,7 +17,8 @@ void DrawUtility::DrawTextWithOneColor(const char* text, int32 posX, int32 posY,
 	DrawText(text, posX, posY, fontSize, textColor);
 }
 
-void DrawUtility::DrawTextWithTwoColor(const char* text, int32 posX, int32 posY, const std::vector<int32>& selectionNumElements, const int32 fontSize, const Color mainColor, const Color subColor, const bool bIsCenter)
+void DrawUtility::DrawTextWithTwoColor(const char* text, i32 posX, i32 posY, const std::vector<i32>& selectionNumElements, const i32 
+fontSize, const Color mainColor, const Color subColor, const bool bIsCenter)
 {
 	std::vector<std::string> Words;
 
@@ -36,19 +38,19 @@ void DrawUtility::DrawTextWithTwoColor(const char* text, int32 posX, int32 posY,
 		}
 	}
 
-	std::vector<int32> WordWidths;
+	std::vector<i32> WordWidths;
 	for (const auto& Word : Words)
 	{
 		WordWidths.push_back(MeasureText(Word.c_str(), fontSize));
 	}
 
-	int32 CurrentX = posX;
+	i32 CurrentX = posX;
 	for (size_t i = 0; i < Words.size(); ++i)
 	{
 		bool bIsHighlighted = false;
-		for (const int32 El : selectionNumElements)
+		for (const i32 El : selectionNumElements)
 		{
-			if (El == static_cast<int>(i))
+			if (El == static_cast<i32>(i))
 			{
 				bIsHighlighted = true;
 				break;

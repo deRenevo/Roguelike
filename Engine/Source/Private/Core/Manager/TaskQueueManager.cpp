@@ -10,7 +10,7 @@ void TaskQueueManager::Ini()
 
 void TaskQueueManager::Run()
 {
-	for (uint8 i = 0; i < CountWorker; ++i)
+	for (u8 i = 0; i < CountWorker; ++i)
 	{
 		WorkerThreads.emplace_back([this](void)
 		{

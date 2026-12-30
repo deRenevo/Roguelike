@@ -17,7 +17,7 @@ void RRenderLayer::Render(const FBox2D& cameraViewBox)
 					componentB->GetWorldLocation().Y + componentB->GetDepthKey();
 			});
 
-		uint32 CurrentIndex = 0;
+		u32 CurrentIndex = 0;
 		for (auto* Component : AllRenderComponents)
 		{
 			if (!Component)
@@ -57,7 +57,7 @@ void RRenderLayer::AddComponent(ORenderComponent* component)
 			});
 
 		const auto InsertedIt = AllRenderComponents.insert(It, component);
-		uint32 CurrentIndex = static_cast<uint32>(std::distance(AllRenderComponents.begin(), InsertedIt));
+		u32 CurrentIndex = static_cast<u32>(std::distance(AllRenderComponents.begin(), InsertedIt));
 
 		for (auto i = InsertedIt; i != AllRenderComponents.end(); ++i)
 		{
@@ -67,7 +67,7 @@ void RRenderLayer::AddComponent(ORenderComponent* component)
 	}
 	else
 	{
-		component->SetRegistryRenderIndex(static_cast<uint32>(AllRenderComponents.size()));
+		component->SetRegistryRenderIndex(static_cast<u32>(AllRenderComponents.size()));
 		AllRenderComponents.push_back(component);
 	}
 }
@@ -89,7 +89,7 @@ void RRenderLayer::RemoveComponent(const ORenderComponent* component)
 		const auto It = AllRenderComponents.begin() + component->GetRegistryRenderIndex();
 		const auto NextIt = AllRenderComponents.erase(It);
 
-		uint32 CurrentIndex = component->GetRegistryRenderIndex();
+		u32 CurrentIndex = component->GetRegistryRenderIndex();
 		for (auto i = NextIt; i != AllRenderComponents.end(); ++i)
 		{
 			(*i)->SetRegistryRenderIndex(CurrentIndex);
@@ -98,7 +98,7 @@ void RRenderLayer::RemoveComponent(const ORenderComponent* component)
 	}
 	else
 	{
-		if (const uint32 Last = static_cast<uint32>(AllRenderComponents.size() - 1); component->GetRegistryRenderIndex() != Last)
+		if (const u32 Last = static_cast<u32>(AllRenderComponents.size() - 1); component->GetRegistryRenderIndex() != Last)
 		{
 			AllRenderComponents[component->GetRegistryRenderIndex()] = AllRenderComponents[Last];
 			AllRenderComponents[component->GetRegistryRenderIndex()]->SetRegistryRenderIndex(component->GetRegistryRenderIndex());
@@ -109,11 +109,11 @@ void RRenderLayer::RemoveComponent(const ORenderComponent* component)
 
 void RRenderLayer::ClearAll()
 {
-	for (auto* comp : AllRenderComponents)
+	for (auto*& Component : AllRenderComponents)
 	{
-		if (comp)
+		if (Component)
 		{
-			comp->SetRegistryRenderIndex(UINT32_MAX);
+			Component->SetRegistryRenderIndex(UINT8_MAX);
 		}
 	}
 	AllRenderComponents.clear();

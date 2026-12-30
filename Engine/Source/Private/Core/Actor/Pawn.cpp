@@ -19,7 +19,7 @@ APawn::APawn(const FVector2D worldLocation) : APawn(worldLocation, "Pawn")
 
 }
 
-APawn::APawn(const FVector2D worldLocation, const std::string& name) : AActor(worldLocation, name)
+APawn::APawn(const FVector2D worldLocation, const std::string& name) : AActor(FActorSpawnParameters(worldLocation, name))
 {
 
 }

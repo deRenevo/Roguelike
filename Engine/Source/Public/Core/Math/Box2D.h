@@ -1,13 +1,15 @@
 // Copyright deRenevo. All rights reserved.
 
 #pragma once
-#include "Vector2D.h"
 
+#include <algorithm>
+
+#include "Vector2D.h"
 
 struct FBox2D
 {
 	FVector2D Location = FVector2D::ZeroVector; // Location is center
-	FVector2D Size = FVector2D::ZeroVector; //X == Width Y == Height 
+	FVector2D Size = FVector2D::ZeroVector; //X == Width Y == Height
 
 	constexpr FBox2D() = default;
 
@@ -15,14 +17,13 @@ struct FBox2D
 	{
 	}
 
-	constexpr FBox2D(const FVector2D& location, const FVector2D& size)
-		: Location(location), Size(size)
+	constexpr FBox2D(const FVector2D& location, const FVector2D& size) : Location(location), Size(size)
 	{
 	}
 
-	constexpr operator Rectangle() const
+	explicit constexpr operator Rectangle() const
 	{
-		return {Location.X, Location.Y, Size.X, Size.Y};
+		return {.x = Location.X, .y = Location.Y, .width = Size.X, .height = Size.Y};
 	}
 
 	constexpr FVector2D Max() const
@@ -48,6 +49,11 @@ struct FBox2D
 	constexpr void SetCenter(const FVector2D& center)
 	{
 		Location = center;
+	}
+
+	constexpr Rectangle ToRectangle() const
+	{
+		return Rectangle{.x = Location.X, .y = Location.Y, .width = Size.X, .height = Size.Y};
 	}
 
 	constexpr void SetExtent(const FVector2D& extent)

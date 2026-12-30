@@ -17,7 +17,7 @@ protected:
 public:
 	OSpriteComponent();
 	explicit OSpriteComponent(const std::string& name);
-	explicit OSpriteComponent(const uint8 layer);
+	explicit OSpriteComponent(const u8 layer);
 
 	virtual ~OSpriteComponent() override;
 

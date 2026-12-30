@@ -60,7 +60,7 @@ void WButton::Draw()
 void WButton::Tick(float deltaTime)
 {
 	WWidget::Tick(deltaTime);
-	Rectangle WorldBound = GetWorldBoundWithAlignment();
+	const Rectangle WorldBound = GetWorldBoundWithAlignment();
 	if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) && CheckCollisionPointRec(GetMousePosition(), WorldBound))
 	{
 		BtState = EButtonStatus::Clicked;

@@ -2,6 +2,8 @@
 
 #include "Core/Component/SceneComponent.h"
 
+#include "Core/Manager/TickManager.h"
+
 OSceneComponent::OSceneComponent() : OSceneComponent(nullptr, {0, 0}, "SceneComponent")
 {
 
@@ -27,20 +29,24 @@ OSceneComponent::OSceneComponent(const FVector2D& location, const std::string& n
 
 OSceneComponent::OSceneComponent(AActor* owner, const FVector2D& location, const std::string& name) : OComponent(owner, name), Location(location)
 {
-
 }
 
 OSceneComponent::~OSceneComponent()
 {
-
 }
 
 void OSceneComponent::Tick(const float deltaTime)
 {
 	OComponent::Tick(deltaTime);
-	for (const std::unique_ptr<OComponent>& Child : Children)
+}
+
+void OSceneComponent::BeginPlay()
+{
+	OComponent::BeginPlay();
+	
+	for (const auto& Child : ChildrenComponent)
 	{
-		Child->DoTick(deltaTime);
+		Child->BeginPlay();
 	}
 }
 
@@ -48,7 +54,7 @@ void OSceneComponent::EndPlay()
 {
 	OComponent::EndPlay();
 
-	for (const std::unique_ptr<OComponent>& Child : Children)
+	for (const auto& Child : ChildrenComponent)
 	{
 		Child->OnDetach();
 		Child->EndPlay();
@@ -77,22 +83,23 @@ void OSceneComponent::AddChild(std::unique_ptr<OComponent> child)
 		Child->SetParent(this);
 	}
 	child->OnAttach();
-	Children.push_back(std::move(child));
+	ChildrenComponent.push_back(std::move(child));
 }
 
 void OSceneComponent::RemoveChild(OComponent* child)
 {
 	if (!child) return;
 
-	const auto It = std::ranges::find_if(Children,
+	const auto It = std::ranges::find_if(ChildrenComponent,
 		[child](const std::unique_ptr<OComponent>& ptr)
 		{
 			return ptr.get() == child;
 		});
 
-	if (It != Children.end())
+	if (It != ChildrenComponent.end())
 	{
-		Children.erase(It);
 		child->OnDetach();
+		child->EndPlay();
+		ChildrenComponent.erase(It);
 	}
 }

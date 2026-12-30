@@ -2,47 +2,32 @@
 
 #include "Core/Actor/Actor.h"
 
-AActor::AActor()
-	: AActor(FVector2D{0, 0}, "Actor")
-{
+#include "Core/Manager/TickManager.h"
 
-}
-
-AActor::AActor(const FVector2D& location) : AActor(location, "Actor")
-{
-
-}
-
-AActor::AActor(const std::string& name) : AActor({0, 0}, name)
-{
-}
-
-
-AActor::AActor(const FVector2D& location, const std::string& name) : OObject(name)
+AActor::AActor(const FActorSpawnParameters& actorSpawnParameters) : OObject(actorSpawnParameters)
 {
 	RootSceneComponent = std::make_unique<OSceneComponent>("RootSceneComponent");
 	RootSceneComponent->SetOwner(this);
-	RootSceneComponent->SetLocation(location);
+	RootSceneComponent->SetLocation(actorSpawnParameters.Location);
 }
 
 void AActor::PreInitializeComponents()
 {
-
 }
 
 void AActor::InitializeComponent()
 {
-
 }
-
 void AActor::PostInitializeComponents()
 {
-
+}
+void AActor::Tick(float deltaTime)
+{
+	
 }
 
 AActor::~AActor()
 {
-
 }
 
 void AActor::DoInitialize()
@@ -54,26 +39,32 @@ void AActor::DoInitialize()
 
 void AActor::BeginPlay()
 {
-	if (bIsHasBeginPlay) return;
-	bIsHasBeginPlay = true;
+	if (bIsBeginPlay) return;
+	bIsBeginPlay = true;
 
-	if (RootSceneComponent)
+	if (bIsTickable)
 	{
-		RootSceneComponent->BeginPlay();
+		TickManager::GetInstance().AddActor(this);
 	}
-}
 
-void AActor::Tick(const float deltaTime)
-{
-	if (RootSceneComponent)
+	RootSceneComponent->BeginPlay();
+
+	for (const auto& Child : ChildrenActors)
 	{
-		RootSceneComponent->DoTick(deltaTime);
+		Child->BeginPlay();
 	}
 }
 
 void AActor::EndPlay()
 {
-	if (!bIsHasBeginPlay) return;
+	if (!bIsBeginPlay) return;
+
+	for (const auto& Child : ChildrenActors)
+	{
+		Child->EndPlay();
+	}
+
+	TickManager::GetInstance().RemoveActor(this);
 
 	if (RootSceneComponent)
 	{
@@ -85,7 +76,7 @@ void AActor::EndPlay()
 
 void AActor::DoTick(const float deltaTime)
 {
-	if (GetIsPendingKill() || !bIsTickable) return;
+	if (GetIsPendingKill()) return;
 	Tick(deltaTime);
 }
 
@@ -99,7 +90,7 @@ void AActor::SetRootSceneComponent(std::unique_ptr<OSceneComponent> rootSceneCom
 	RootSceneComponent = std::move(rootSceneComponent);
 	RootSceneComponent->SetOwner(this);
 	RootSceneComponent->OnAttach();
-	if (bIsHasBeginPlay)
+	if (bIsBeginPlay)
 	{
 		RootSceneComponent->BeginPlay();
 	}

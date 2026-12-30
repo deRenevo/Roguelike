@@ -16,8 +16,8 @@ class OStaticSpriteComponent : public OSceneComponent
 	FVector2D Alignment = FVector2D::ZeroVector;
 
 public:
-	explicit OStaticSpriteComponent(const std::string& name, uint8 layer = 64);
-	explicit OStaticSpriteComponent(uint8 layer);
+	explicit OStaticSpriteComponent(const std::string& name, u8 layer = 64);
+	explicit OStaticSpriteComponent(u8 layer);
 	OStaticSpriteComponent();
 
 	void UpdateSprite(const std::string& spritePath) const;

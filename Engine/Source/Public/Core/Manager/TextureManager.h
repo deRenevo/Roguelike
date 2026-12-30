@@ -12,8 +12,8 @@
 
 struct FTextureHandle
 {
-	uint32 Index = UINT32_MAX;
-	uint32 Generation = 0;
+	u32 Index = UINT32_MAX;
+	u32 Generation = 0;
 
 	inline bool IsValid() const;
 };
@@ -21,16 +21,16 @@ struct FTextureHandle
 struct FTextureSlot
 {
 	std::unique_ptr<Texture> Texture2D;
-	std::atomic<uint32> CountUsing = 0;
-	uint32 Generation = 0;
+	std::atomic<u32> CountUsing = 0;
+	u32 Generation = 0;
 	std::string TexturePath;
 };
 
 class TextureManager
 {
 	std::vector<std::unique_ptr<FTextureSlot>> TextureSlots;
-	std::vector<uint32> FreeIndex;
-	std::unordered_map<std::string, uint32> TextureIndexMap; // Path to file and index the slot
+	std::vector<u32> FreeIndex;
+	std::unordered_map<std::string, u32> TextureIndexMap; // Path to file and index the slot
 
 public:
 	FTextureHandle LoadTexture(const std::string& texturePath);

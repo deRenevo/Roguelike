@@ -13,7 +13,7 @@ OSpriteComponent::OSpriteComponent(const std::string& name) : ORenderComponent(n
 
 }
 
-OSpriteComponent::OSpriteComponent(const uint8 layer) : ORenderComponent(layer, "RenderSpriteComponent")
+OSpriteComponent::OSpriteComponent(const u8 layer) : ORenderComponent(layer, "RenderSpriteComponent")
 {
 }
 

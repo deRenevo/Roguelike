@@ -8,12 +8,12 @@ FTextureHandle TextureManager::LoadTexture(const std::string& texturePath)
 {
 	if (const std::unordered_map<std::string, unsigned>::iterator& It = TextureIndexMap.find(texturePath); It != TextureIndexMap.end())
 	{
-		const uint32 Index = It->second;
+		const u32 Index = It->second;
 		++TextureSlots[Index]->CountUsing;
 		return {Index, TextureSlots[Index]->Generation};
 	}
 
-	uint32 Index;
+	u32 Index;
 	if (!FreeIndex.empty())
 	{
 		Index = FreeIndex.back();
@@ -22,7 +22,7 @@ FTextureHandle TextureManager::LoadTexture(const std::string& texturePath)
 	else
 	{
 		TextureSlots.emplace_back(std::make_unique<FTextureSlot>());
-		Index = static_cast<uint32>(TextureSlots.size() - 1);
+		Index = static_cast<u32>(TextureSlots.size() - 1);
 	}
 
 	Texture Texture2D = ::LoadTexture(texturePath.c_str());

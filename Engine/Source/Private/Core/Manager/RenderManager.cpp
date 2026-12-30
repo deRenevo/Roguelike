@@ -1,5 +1,6 @@
 // Copyright deRenevo. All rights reserved.
 
+
 #include "Core/Manager/RenderManager.h"
 
 #include "Core/Component/RenderComponent.h"
@@ -7,12 +8,13 @@
 #include "Core/Render/RenderLayer.h"
 
 #include <algorithm>
+#include <array>
 
 void RenderManager::Ini()
 {
 	{
 		std::unique_ptr<RRenderLayer> RenderLayer = std::make_unique<RRenderLayer>();
-		AddLayer(std::move(RenderLayer), 64); // Bose layer with not sort (for static floor)
+		AddLayer(std::move(RenderLayer), 64); // Base layer with not sort (for static floor)
 	}
 
 	{
@@ -20,12 +22,11 @@ void RenderManager::Ini()
 		RenderLayer->SetIsSortEveryFrame(true);
 		AddLayer(std::move(RenderLayer), 128); // Base layer with sort every frame for base actor (Pawn, build, environment)
 	}
-
 }
 
 void RenderManager::Render(const FBox2D& cameraViewBox) const
 {
-	for (const auto& Layer : AllRenderLayers)
+	for (const auto& Layer : ActiveRenderLayers)
 	{
 		if (Layer == nullptr)
 		{
@@ -35,7 +36,7 @@ void RenderManager::Render(const FBox2D& cameraViewBox) const
 	}
 }
 
-void RenderManager::AddLayer(std::unique_ptr<RRenderLayer> renderLayer, uint8 layerIndex)
+void RenderManager::AddLayer(std::unique_ptr<RRenderLayer> renderLayer, const u8 layerIndex)
 {
 	if (renderLayer == nullptr)
 	{
@@ -43,11 +44,6 @@ void RenderManager::AddLayer(std::unique_ptr<RRenderLayer> renderLayer, uint8 la
 	}
 
 	if (renderLayer->GetIsActiveRenderLayer())
-	{
-		return;
-	}
-
-	if (layerIndex > 256)
 	{
 		return;
 	}
@@ -62,7 +58,7 @@ void RenderManager::AddLayer(std::unique_ptr<RRenderLayer> renderLayer, uint8 la
 	const auto It = std::ranges::lower_bound(ActiveRenderLayers, AllRenderLayers[layerIndex].get(),
 		[](const RRenderLayer* layerA, const RRenderLayer* layerB)
 		{
-			return layerA->GetRenderLayerIndex() < layerB->GetRenderLayerIndex();
+			return layerA->GetRenderLayerIndex() > layerB->GetRenderLayerIndex();
 		});
 
 	ActiveRenderLayers.insert(It, AllRenderLayers[layerIndex].get());
@@ -82,7 +78,7 @@ void RenderManager::RemoveLayer(RRenderLayer* renderLayer)
 		return;
 	}
 
-	uint8 LayerIndex = renderLayer->GetRenderLayerIndex();
+	u8 LayerIndex = renderLayer->GetRenderLayerIndex();
 
 	if (AllRenderLayers[LayerIndex] == nullptr)
 	{
@@ -94,14 +90,15 @@ void RenderManager::RemoveLayer(RRenderLayer* renderLayer)
 		return;
 	}
 
-	std::erase_if(ActiveRenderLayers, [renderLayer](const RRenderLayer* a)
-	{
-		return renderLayer == a;
-	});
+	std::erase_if(ActiveRenderLayers,
+		[renderLayer](const RRenderLayer* a)
+		{
+			return renderLayer == a;
+		});
 	AllRenderLayers[LayerIndex].reset();
 }
 
-void RenderManager::AddComponent(ORenderComponent* component, const uint8 layer)
+void RenderManager::AddComponent(ORenderComponent* component, const u8 layer)
 {
 	if (!component)
 	{

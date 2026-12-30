@@ -2,7 +2,7 @@
 
 #include "Core/Component/StaticSpriteComponent.h"
 
-OStaticSpriteComponent::OStaticSpriteComponent(const std::string& name, uint8 layer) : OSceneComponent(name)
+OStaticSpriteComponent::OStaticSpriteComponent(const std::string& name, u8 layer) : OSceneComponent(name)
 {
 	std::unique_ptr<OSpriteComponent> Sprite = std::make_unique<OSpriteComponent>(layer);
 	SpriteComponent = Sprite.get();
@@ -14,7 +14,7 @@ OStaticSpriteComponent::OStaticSpriteComponent(const std::string& name, uint8 la
 	AddChild(std::move(Collision));
 }
 
-OStaticSpriteComponent::OStaticSpriteComponent(const uint8 layer) : OStaticSpriteComponent("StaticSpriteComponent", layer)
+OStaticSpriteComponent::OStaticSpriteComponent(const u8 layer) : OStaticSpriteComponent("StaticSpriteComponent", layer)
 {
 }
 

@@ -6,7 +6,7 @@ void InputManager::UpdateKeyInput()
 {
 	std::vector<KeyboardKey> KeysInput;
 
-	for (uint16 Key = 0; Key < 512; ++Key)
+	for (u16 Key = 0; Key < 512; ++Key)
 	{
 		if (IsKeyDown(Key))
 			KeysInput.push_back(static_cast<KeyboardKey>(Key));

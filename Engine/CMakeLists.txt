@@ -31,6 +31,10 @@ target_sources( Engine PUBLIC
 
 target_link_libraries(Engine PUBLIC raylib)
 
+if (TARGET Tracy::TracyClient)
+    target_link_libraries(Engine PUBLIC Tracy::TracyClient)
+endif ()
+
 target_compile_definitions(Engine PRIVATE 
         ENGINE_BUILD
 )

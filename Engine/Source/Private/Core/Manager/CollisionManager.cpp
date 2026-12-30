@@ -8,14 +8,14 @@
 
 void CollisionManager::Tick(const float deltaTime)
 {
-	const uint32 Count = CollisionComponents.size();
+	const u32 Count = CollisionComponents.size();
 
-	for (uint32 i = 0; i < Count; ++i)
+	for (u32 i = 0; i < Count; ++i)
 	{
 		OCollisionComponent* ComponentA = CollisionComponents[i];
 		const FBox2D BoxA = ComponentA->GetWorldBox2D();
 
-		for (int32 j = i + 1; j < Count; ++j)
+		for (u32 j = i + 1; j < Count; ++j)
 		{
 			OCollisionComponent* ComponentB = CollisionComponents[j];
 

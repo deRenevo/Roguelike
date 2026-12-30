@@ -6,7 +6,7 @@
 
 struct FMulticastDelegateHandle
 {
-	uint64 Id = 0;
+	u32 Id = 0;
 	void* MulticastDelegate = nullptr;
 	
 	constexpr bool operator==(const FMulticastDelegateHandle& other) const

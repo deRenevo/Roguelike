@@ -6,8 +6,7 @@
 
 class APlayerStart : public AActor
 {
-	FVector2D WorldLocation;
-
+	
 public:
 	APlayerStart();
 	APlayerStart(FVector2D worldLocation, const std::string& name);

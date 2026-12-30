@@ -17,7 +17,7 @@ enum class ELogType
 	requires(std::is_convertible<T, std::string_view>())*/ // mb then making so but not now
 struct FLogCategoryBase
 {
-	constexpr explicit FLogCategoryBase(const std::string_view name) : Name(name)
+	constexpr explicit FLogCategoryBase(const std::string_view name) noexcept  : Name(name)
 	{
 	}
 

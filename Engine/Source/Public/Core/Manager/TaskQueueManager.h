@@ -9,7 +9,7 @@
 #include <queue>
 
 
-enum class ETaskQueueType : uint8
+enum class ETaskQueueType : u8
 {
 	Main,
 	Worker
@@ -17,7 +17,7 @@ enum class ETaskQueueType : uint8
 
 class TaskQueueManager
 {
-	static constexpr uint8 CountWorker = 4;
+	static constexpr u8 CountWorker = 4;
 
 	std::queue<std::function<void()>> MainQueueTaskFunctions;
 	std::queue<std::function<void()>> WorkerQueueTaskFunctions;

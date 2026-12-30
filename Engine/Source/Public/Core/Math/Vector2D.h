@@ -25,7 +25,7 @@ struct FVector2D
 
 	constexpr operator Vector2() const
 	{
-		return {X, Y};
+		return {.x = X, .y = Y};
 	}
 
 	static const FVector2D ZeroVector;

@@ -14,23 +14,23 @@ ORenderComponent::ORenderComponent(const std::string& name) : OSceneComponent(na
 
 }
 
-ORenderComponent::ORenderComponent(const uint8 renderLayer) : ORenderComponent()
+ORenderComponent::ORenderComponent(const u8 renderLayer) : ORenderComponent()
 {
 	RenderLayerIndex = renderLayer;
 }
 
-ORenderComponent::ORenderComponent(const uint8 renderLayer, const std::string& name) : ORenderComponent(name)
+ORenderComponent::ORenderComponent(const u8 renderLayer, const std::string& name) : ORenderComponent(name)
 {
 	RenderLayerIndex = renderLayer;
 }
 
-ORenderComponent::ORenderComponent(const uint8 renderLayer, const FVector2D& location) : ORenderComponent()
+ORenderComponent::ORenderComponent(const u8 renderLayer, const FVector2D& location) : ORenderComponent()
 {
 	SetLocation(location);
 	RenderLayerIndex = renderLayer;
 }
 
-ORenderComponent::ORenderComponent(const uint8 renderLayer, const FVector2D& location, const std::string& name) : ORenderComponent(name)
+ORenderComponent::ORenderComponent(const u8 renderLayer, const FVector2D& location, const std::string& name) : ORenderComponent(name)
 {
 	SetLocation(location);
 	RenderLayerIndex = renderLayer;

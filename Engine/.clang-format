@@ -1,0 +1,20 @@
+---
+BasedOnStyle: InheritParentConfig
+
+IncludeCategories:
+  # engine
+  - Regex: '^"Core/'
+    Priority: 1
+  
+  # raylib
+  - Regex: '^"(raylib|raymath|rlgl|rcamera)\.h"'
+    Priority: 3
+  
+  # tracy
+  - Regex: '^"tracy/.*"'
+    Priority: 3
+  
+  # std
+  - Regex: '^<.*>'
+    Priority: 4
+...

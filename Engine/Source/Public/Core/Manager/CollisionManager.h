@@ -18,7 +18,7 @@ public:
 
 	void AddCollisionComponent(OCollisionComponent* collisionComponent)
 	{
-		const uint32 Size = static_cast<uint32>(CollisionComponents.size()); 
+		const u32 Size = static_cast<u32>(CollisionComponents.size()); 
 		if (Size == UINT32_MAX)
 		{
 			return;
@@ -35,7 +35,7 @@ public:
 			return;
 		}
 		
-		if (const uint32 Last = CollisionComponents.size() - 1; collisionComponent->GetRegistryIndex() != Last)
+		if (const u32 Last = CollisionComponents.size() - 1; collisionComponent->GetRegistryIndex() != Last)
 		{
 			CollisionComponents[collisionComponent->GetRegistryIndex()] = CollisionComponents[Last];
 			CollisionComponents[collisionComponent->GetRegistryIndex()]->SetRegistryIndex(collisionComponent->GetRegistryIndex());

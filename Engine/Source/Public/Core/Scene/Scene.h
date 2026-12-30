@@ -1,4 +1,4 @@
-// Copyright deRenevo. All rights reserved.
+﻿// Copyright deRenevo. All rights reserved.
 
 #pragma once
 
@@ -12,9 +12,10 @@ class APlayerStart;
 class OScene : public OObject
 {
 	std::vector<std::unique_ptr<AActor>> ActorsOnScene;
-	OCameraComponent* RootCameraComponent;
-	APlayerStart* PlayerStart;
+	std::vector<std::unique_ptr<OObject>> ObjectsOnScene;
 	std::unique_ptr<OGameMode> GameMode;
+	OCameraComponent* RootCameraComponent = nullptr;
+	APlayerStart* PlayerStart = nullptr;
 
 public:
 	OScene() = default;
@@ -36,6 +37,9 @@ protected:
 public:
 	void AddActorToScene(std::unique_ptr<AActor> actor);
 	void RemoveActorOnScene(AActor* actor);
+	
+	void AddObjectToScene(std::unique_ptr<OObject> object);
+	void RemoveObjectOnScene(OObject* object);
 
 	//setters
 	void SetRootCameraComponent(OCameraComponent* rootCameraComponent)

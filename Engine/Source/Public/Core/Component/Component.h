@@ -2,6 +2,7 @@
 
 #pragma once
 
+#include "Core/Manager/TickManager.h"
 #include "Core/Object/Object.h"
 
 class OSceneComponent;
@@ -11,7 +12,11 @@ struct FBox2D;
 class OComponent : public OObject
 {
 	bool bIsActive = true;
-	bool bIsHasBeginPlay = false;
+	bool bIsBeginPlay = false;
+	bool bIsTickable = true;
+	
+	u32 RegistryTickIndex = UINT32_MAX;	
+	
 	AActor* Owner = nullptr;
 	OSceneComponent* Parent = nullptr;
 
@@ -47,6 +52,25 @@ public:
 	{
 		Parent = parent;
 	}
+	
+	void SetRegistryTickIndex(const u32 tickIndex)
+	{
+		RegistryTickIndex = tickIndex;
+	}
+	
+	void SetIsTickable(const bool isTickable)
+	{
+		if (isTickable == true && bIsTickable == false && bIsBeginPlay)
+		{
+			TickManager::GetInstance().AddComponent(this);
+		}
+		else if (isTickable == false && bIsTickable == true && bIsBeginPlay)
+		{
+			TickManager::GetInstance().RemoveComponent(this);
+		}
+
+		bIsTickable = isTickable;
+	}
 
 	//getters
 	AActor* GetOwner() const
@@ -62,5 +86,20 @@ public:
 	OSceneComponent* GetParent() const
 	{
 		return Parent;
+	}
+	
+	u32 GetRegistryTickIndex() const
+	{
+		return RegistryTickIndex;
+	}
+	
+	bool GetIsTickable() const
+	{
+		return bIsTickable;
+	}
+	
+	bool GetIsBeginPlay() const
+	{
+		return bIsBeginPlay;
 	}
 };

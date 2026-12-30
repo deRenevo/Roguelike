@@ -36,5 +36,11 @@
 .idea/*
 out/
 build/
+cmake-build-*/
 
 .directory
+perf.data*
+
+# Generated config headers
+EngineBuildConfig.h
+GameBuildConfig.h

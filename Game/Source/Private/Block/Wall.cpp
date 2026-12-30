@@ -4,14 +4,11 @@
 
 #include "Core/Component/CollisionComponent.h"
 #include "Core/Component/StaticSpriteComponent.h"
+#include "Core/Factory/ComponentFactory.h"
 
-AWall::AWall(uint8 layer, const std::string& name)
+AWall::AWall(FWallActorSpawnParameters const& wallActorSpawnParameters) : AActor(wallActorSpawnParameters)
 {
-	std::unique_ptr<OStaticSpriteComponent> StaticSpriteComponent = std::make_unique<OStaticSpriteComponent>(name, layer);
-	WallStaticSpriteComponent = StaticSpriteComponent.get();
-	GetRootSceneComponent()->AddChild(std::move(StaticSpriteComponent));
-}
-
-AWall::AWall(uint8 layer) : AWall(layer,"Wall")
-{
+	WallStaticSpriteComponent = FComponentFactory::SpawnComponent<OStaticSpriteComponent>(
+		this, wallActorSpawnParameters.Name + "StaticSpriteComponent", wallActorSpawnParameters.RenderLayer);
+	WallStaticSpriteComponent->UpdateSprite(wallActorSpawnParameters.TexturePath);
 }

@@ -14,8 +14,8 @@ void MenuHUD::HUDConstruction()
 	SetRootWidget(std::unique_ptr<WWidget>(CanvasPanel));
 
 
-	const int ScreenW = GetScreenWidth();
-	const int ScreenH = GetScreenHeight();
+	const u32 ScreenW = GetScreenWidth();
+	const u32 ScreenH = GetScreenHeight();
 	{
 		std::string TitleRich =
 			"[Size=50][Color=RAYWHITE]Roguelike[/Color][/Size]\n[Size=24]Press [Color=SKYBLUE][Size=28]SPACE[Size=24][/Color] to open the menu[/Size]";

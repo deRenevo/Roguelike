@@ -6,6 +6,7 @@
 #include "Core/Manager/InputManager.h"
 #include "Core/Manager/TaskQueueManager.h"
 #include "Core/Manager/RenderManager.h"
+#include "Core/Utility/Profiler.h"
 
 OEngine::OEngine()
 {
@@ -19,9 +20,9 @@ OEngine& OEngine::GetInstance()
 
 void OEngine::Ini(std::unique_ptr<OScene> scene, const std::string& projectName)
 {
-	const int8 Monitor = GetCurrentMonitor();
-	const int32 ScreenWidth = GetMonitorWidth(Monitor);
-	const int32 ScreenHeight = GetMonitorHeight(Monitor);
+	const i8 Monitor = GetCurrentMonitor();
+	const u32 ScreenWidth = GetMonitorWidth(Monitor);
+	const u32 ScreenHeight = GetMonitorHeight(Monitor);
 
 	SetConfigFlags(FLAG_FULLSCREEN_MODE);
 	InitWindow(ScreenWidth, ScreenHeight, projectName.c_str());
@@ -39,23 +40,42 @@ void OEngine::Run()
 {
 	while (bIsRunning && !WindowShouldClose())
 	{
-		TaskQueueManager::GetInstance().ProcessMainTasks();
+		{
+			RG_PROFILER_ZONE_NAMED("Main Tasks");
+			TaskQueueManager::GetInstance().ProcessMainTasks();
+		}
 		const float DeltaTime = GetFrameTime();
 
-		InputManager::GetInstance().UpdateKeyInput();
+		{
+			RG_PROFILER_ZONE_NAMED("Input");
+			InputManager::GetInstance().UpdateKeyInput();
+		}
 
-		SceneManager::GetInstance().Tick(DeltaTime);
+		{
+			RG_PROFILER_ZONE_NAMED("Scene Tick");
+			SceneManager::GetInstance().Tick(DeltaTime);
+		}
 
-		BeginDrawing();
-		ClearBackground(BLACK);
+		{
+			RG_PROFILER_ZONE_NAMED("Render");
+			BeginDrawing();
+			ClearBackground(BLACK);
 
-		SceneManager::GetInstance().Draw();
-		EndDrawing();
+			{
+				RG_PROFILER_ZONE_NAMED("Scene Draw");
+				SceneManager::GetInstance().Draw();
+			}
+
+			EndDrawing();
+		}
 
 		if (LoadThenScene)
 		{
+			RG_PROFILER_ZONE_NAMED("Load Scene");
 			SceneManager::GetInstance().LoadScene(std::move(LoadThenScene));
 		}
+
+		RG_PROFILER_FRAME();
 	}
 	SceneManager::GetInstance().Shutdown();
 	TaskQueueManager::GetInstance().Shutdown();

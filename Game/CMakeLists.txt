@@ -35,6 +35,10 @@ target_link_libraries(Game PRIVATE
         raylib
 )
 
+if (TARGET Tracy::TracyClient)
+    target_link_libraries(Game PRIVATE Tracy::TracyClient)
+endif ()
+
 target_compile_definitions(Game PRIVATE 
         GAME_BUILD
 )

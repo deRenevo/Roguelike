@@ -2,16 +2,16 @@
 
 #include "Core/Manager/AnimationManager.h"
 
-FAnimationHandle AnimationManager::LoadAnimation(const std::string& texturePath, const uint8 countFrame)
+FAnimationHandle AnimationManager::LoadAnimation(const std::string& texturePath, const u8 countFrame)
 {
-	if (const std::unordered_map<std::string, unsigned>::iterator& it = AnimationMap.find(texturePath); it != AnimationMap.end())
+	if (const std::unordered_map<std::string, unsigned>::iterator& It = AnimationMap.find(texturePath); It != AnimationMap.end())
 	{
-		const uint32 Index = it->second;
+		const u32 Index = It->second;
 		++AnimationSlots[Index]->CountUsing;
 		return {Index, AnimationSlots[Index]->Generation};
 	}
 
-	uint32 Index;
+	u32 Index;
 
 	if (!FreeIndex.empty())
 	{
@@ -21,7 +21,7 @@ FAnimationHandle AnimationManager::LoadAnimation(const std::string& texturePath,
 	else
 	{
 		AnimationSlots.emplace_back(std::make_unique<FAnimationSlot>());
-		Index = static_cast<uint32>(AnimationSlots.size() - 1);
+		Index = static_cast<u32>(AnimationSlots.size() - 1);
 	}
 
 	const FTextureHandle TextureHandle = TextureManager::GetInstance().LoadTexture(texturePath);
@@ -78,8 +78,6 @@ void AnimationManager::UnloadAnimation(const FAnimationHandle animationHandle)
 		++AnimationSlot->Generation;
 		FreeIndex.push_back(animationHandle.Index);
 	}
-	
-	fflush(stdout);
 }
 
 void AnimationManager::ClearAnimationMap()

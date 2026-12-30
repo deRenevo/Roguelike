@@ -3,15 +3,10 @@
 #include  "Block/Floor.h"
 
 #include "Core/Component/SpriteComponent.h"
+#include "Core/Factory/ComponentFactory.h"
 
-AFloor::AFloor(const std::string& name) : AActor(name)
+AFloor::AFloor(const FFloorActorSpawnParameters& actorSpawnParameters) : AActor(actorSpawnParameters)
 {
-	std::unique_ptr<OSpriteComponent> SpriteComponent = std::make_unique<OSpriteComponent>(static_cast<uint8>(64));
-	FloorRenderSpriteComponent = SpriteComponent.get();
-	GetRootSceneComponent()->AddChild(std::move(SpriteComponent));
-}
-
-AFloor::AFloor() : AFloor("Floor")
-{
-
+	FloorRenderSpriteComponent = FComponentFactory::SpawnComponent<OSpriteComponent>(this, actorSpawnParameters.RenderLayer);
+	FloorRenderSpriteComponent->LoadTexture(actorSpawnParameters.TexturePath);
 }

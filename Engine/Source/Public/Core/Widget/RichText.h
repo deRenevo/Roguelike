@@ -24,7 +24,7 @@ struct FRichTextStyle
     EWidgetVerticalAlignment VerticalAlignment = EWidgetVerticalAlignment::Top;
     EWidgetHorizontalAlignment HorizontalAlignment = EWidgetHorizontalAlignment::Left;
 
-    int32 LineSpacing = 2;
+    i32 LineSpacing = 2;
 };
 
 
@@ -50,15 +50,15 @@ private:
     {
         std::string Text;
         std::size_t SegmentIndex = 0;
-        int32 TextSize = 0;
-        int32 Width = 0;
+        i32 TextSize = 0;
+        i32 Width = 0;
     };
 
     struct FLayoutLine
     {
         std::vector<FLayoutPart> Parts;
-        int32 Width = 0;
-        int32 Height = 0;
+        i32 Width = 0;
+        i32 Height = 0;
     };
 
     static ERichTag CheckTag(const std::string& tagText);
@@ -76,9 +76,9 @@ private:
 
     std::vector<FRichTextSegmentStyle> RichTextSegments;
     FRichTextStyle RichTextStyle;
-    int32 MaxStringLenghts = -1;
+    i32 MaxStringLenghts = -1;
 
     std::vector<FLayoutLine> CachedLayoutLines;
-    int32 CachedMaxLineWidth = 0;
+    i32 CachedMaxLineWidth = 0;
     bool bLayoutDirty = true;
 };

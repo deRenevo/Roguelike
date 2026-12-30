@@ -1,0 +1,10 @@
+CompileFlags:
+  Add:
+    - --target=x86_64-w64-windows-gnu
+    - --sysroot=C:/mingw64
+    - -isystem
+    - C:/mingw64/lib/gcc/x86_64-w64-mingw32/16.2.0/include
+
+Diagnostics:
+  ClangTidy:
+    Remove: ['*']

@@ -13,7 +13,7 @@ APlayerStart::APlayerStart(const FVector2D worldLocation) : APlayerStart(worldLo
 {
 }
 
-APlayerStart::APlayerStart(const FVector2D worldLocation, const std::string& name) : AActor(worldLocation, name), WorldLocation(worldLocation)
+APlayerStart::APlayerStart(const FVector2D worldLocation, const std::string& name) : AActor(FActorSpawnParameters(worldLocation, name))
 {
 }
 

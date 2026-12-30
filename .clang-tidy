@@ -1,0 +1,105 @@
+# clang-tidy configuration for the Roguelike project.
+# Custom checks are query-based; run clang-tidy with --experimental-custom-checks.
+# For clangd, enable Diagnostics.ClangTidy.ExperimentalCustomChecks and
+# Diagnostics.ClangTidy.FastCheckFilter: Loose in the clangd configuration.
+Checks: >
+  -*,
+  readability-identifier-naming,
+  custom-actor-prefix,
+  custom-object-prefix,
+  custom-bool-prefix,
+  custom-b-reserved
+
+WarningsAsErrors: '*'
+
+HeaderFilterRegex: '(Engine|Game)[\\/]Source[\\/]'
+
+CheckOptions:
+  # Classes: PascalCase; A/O prefixes are enforced by CustomChecks below.
+  # IgnoredRegexp is matched against the full name, so trailing .* is required.
+  readability-identifier-naming.ClassCase: CamelCase
+  readability-identifier-naming.ClassIgnoredRegexp: '^[AO][A-Z].*'
+  readability-identifier-naming.StructCase: CamelCase
+  readability-identifier-naming.StructPrefix: 'F'
+  readability-identifier-naming.EnumCase: CamelCase
+  readability-identifier-naming.EnumPrefix: 'E'
+  readability-identifier-naming.EnumConstantCase: CamelCase
+  readability-identifier-naming.ScopedEnumConstantCase: CamelCase
+  readability-identifier-naming.AbstractClassCase: CamelCase
+  readability-identifier-naming.AbstractClassPrefix: 'B'
+  # A/O abstract classes follow the actor/object prefix rules from CustomChecks
+  readability-identifier-naming.AbstractClassIgnoredRegexp: '^[AO][A-Z].*'
+  readability-identifier-naming.FunctionCase: CamelCase
+  readability-identifier-naming.MethodCase: CamelCase
+  readability-identifier-naming.MemberCase: CamelCase
+  # IMPORTANT: IgnoredRegexp does NOT fall back from Private/Public/Protected to Member.
+  # Without all four lines bIsTickable gets "fixed" to BIsTickable.
+  readability-identifier-naming.MemberIgnoredRegexp: '^b[A-Z].*'
+  readability-identifier-naming.PrivateMemberIgnoredRegexp: '^b[A-Z].*'
+  readability-identifier-naming.ProtectedMemberIgnoredRegexp: '^b[A-Z].*'
+  readability-identifier-naming.PublicMemberIgnoredRegexp: '^b[A-Z].*'
+  readability-identifier-naming.ParameterCase: camelBack   # objectName, deltaTime
+  readability-identifier-naming.LocalVariableCase: CamelCase
+  readability-identifier-naming.MacroDefinitionCase: UPPER_CASE
+  # TypeAlias/Typedef intentionally not configured -> uint8/uint32 stay untouched
+  
+  readability-identifier-naming.LocalVariableIgnoredRegexp: '^b[A-Z].*|^[a-zA-Z]$'
+
+CustomChecks:
+  # --- Class hierarchy prefixes ---
+  - Name: actor-prefix
+    Query: |
+      match cxxRecordDecl(isDerivedFrom("AActor"),
+                          unless(matchesName("(^|::)A[A-Z]"))).bind("class")
+    Diagnostic:
+      - BindName: class
+        Message: "Actor-derived classes must use the A prefix"
+        Level: Warning
+  - Name: object-prefix
+    Query: |
+      match cxxRecordDecl(isDerivedFrom("OObject"),
+                          unless(isDerivedFrom("AActor")),
+                          unless(hasName("AActor")),
+                          unless(matchesName("(^|::)O[A-Z]"))).bind("class")
+    Diagnostic:
+      - BindName: class
+        Message: "Object-derived classes must use the O prefix"
+        Level: Warning
+
+  # --- bool must have b prefix: fields + locals (parameters excluded) ---
+  # (if using std::atomic<bool>, add the previous hasType(templateSpecializationType(...)) alternatives)
+  - Name: bool-prefix
+    Query: |
+      match valueDecl(anyOf(fieldDecl(),
+                            varDecl(anyOf(hasLocalStorage(), isStaticLocal()),
+                                    unless(parmVarDecl()))),
+                      hasType(booleanType()),
+                      unless(matchesName("(^|::)b[A-Z]"))).bind("decl")
+    Diagnostic:
+      - BindName: decl
+        Message: "bool must use the b prefix"
+        Level: Warning
+
+  # --- b prefix is reserved for bool: fields + locals ---
+  - Name: b-reserved
+    Query: |
+      match valueDecl(anyOf(fieldDecl(),
+                            varDecl(anyOf(hasLocalStorage(), isStaticLocal()),
+                                    unless(parmVarDecl()))),
+                      unless(hasType(booleanType())),
+                      matchesName("(^|::)b[A-Z]")).bind("decl")
+    Diagnostic:
+      - BindName: decl
+        Message: "b prefix is reserved for bool"
+        Level: Warning
+
+  # Template for a new rule (copy and adjust conditions):
+  # - Name: <rule-id>            # will appear in Checks as custom-<rule-id>
+  #   Query: |
+  #     match valueDecl(<fieldDecl()/parmVarDecl()/varDecl(anyOf(hasLocalStorage(), isStaticLocal()))>,
+  #                     <type condition>,
+  #                     <matchesName/unless(matchesName(...))>).bind("decl")
+  #   Diagnostic:
+  #     - BindName: decl
+  #       Message: "<message text>"
+  #       Level: Warning

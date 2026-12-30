@@ -12,24 +12,25 @@ struct FBox2D;
 
 class OSceneComponent : public OComponent
 {
-	std::vector<std::unique_ptr<OComponent>> Children;
+	std::vector<std::unique_ptr<OComponent>> ChildrenComponent;
 	FVector2D Location = FVector2D::ZeroVector;
 
-protected:
-	virtual void Tick(float deltaTime) override;
-
 public:
-	virtual void EndPlay() override;
-
 	OSceneComponent();
-	OSceneComponent(const std::string& name);
-	OSceneComponent(AActor* owner);
+	explicit OSceneComponent(const std::string& name);
+	explicit OSceneComponent(AActor* owner);
 	OSceneComponent(AActor* owner, const FVector2D& location);
 	OSceneComponent(const FVector2D& location, const std::string& name);
 	OSceneComponent(AActor* owner, const FVector2D& location, const std::string& name);
 
 	virtual ~OSceneComponent() override;
+	
+protected:
+	virtual void Tick(float deltaTime) override;
+public:
 
+	virtual void BeginPlay() override;
+	virtual void EndPlay() override;
 	void SetLocation(const FVector2D& location);
 	void AddChild(std::unique_ptr<OComponent> child);
 	void RemoveChild(OComponent* child);
@@ -39,9 +40,9 @@ public:
 	{
 		OComponent::SetOwner(owner);
 
-		for (const std::unique_ptr<OComponent>& child : Children)
+		for (const std::unique_ptr<OComponent>& Child : ChildrenComponent)
 		{
-			child->SetOwner(owner);
+			Child->SetOwner(owner);
 		}
 	}
 

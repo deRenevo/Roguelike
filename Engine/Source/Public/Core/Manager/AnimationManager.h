@@ -7,8 +7,8 @@
 
 struct FAnimationHandle
 {
-	uint32 Index = UINT32_MAX;
-	uint32 Generation = 0;
+	u32 Index = UINT32_MAX;
+	u32 Generation = 0;
 
 	inline bool IsValid() const;
 };
@@ -16,11 +16,11 @@ struct FAnimationHandle
 struct FAnimationClip
 {
 	FTextureHandle TextureHandle;
-	uint16 FrameWidth = 0;
-	uint16 FrameHeight = 0;
-	uint16 FrameCount = 0;
+	u16 FrameWidth = 0;
+	u16 FrameHeight = 0;
+	u16 FrameCount = 0;
 
-	FBox2D GetFrameBox(const uint8 frameCount) const
+	FBox2D GetFrameBox(const u8 frameCount) const
 	{
 		return {static_cast<float>(frameCount * FrameWidth), 0.f, static_cast<float>(FrameHeight),
 				static_cast<float>(FrameHeight)};
@@ -30,18 +30,18 @@ struct FAnimationClip
 struct FAnimationSlot
 {
 	std::unique_ptr<FAnimationClip> AnimationClip;
-	uint32 CountUsing = 0;
-	uint32 Generation = 0;
+	u32 CountUsing = 0;
+	u32 Generation = 0;
 };
 
 class AnimationManager
 {
 	std::vector<std::unique_ptr<FAnimationSlot>> AnimationSlots;
-	std::vector<uint32> FreeIndex;
-	std::unordered_map<std::string, uint32> AnimationMap; // Path to file and index the slot
+	std::vector<u32> FreeIndex;
+	std::unordered_map<std::string, u32> AnimationMap; // Path to file and index the slot
 
 public:
-	FAnimationHandle LoadAnimation(const std::string& texturePath, uint8 countFrame);
+	FAnimationHandle LoadAnimation(const std::string& texturePath, u8 countFrame);
 	FAnimationClip* ResolveAnimationClip(FAnimationHandle animationHandle) const;
 	void UnloadAnimation(FAnimationHandle animationHandle);
 	void ClearAnimationMap();

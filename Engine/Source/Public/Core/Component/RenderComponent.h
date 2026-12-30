@@ -9,16 +9,16 @@ class ORenderComponent : public OSceneComponent
 	FVector2D RenderAlignment = FVector2D::ZeroVector;
 	float DepthKey = 0.f; // for z-buffer 
 	bool bIsVisible = true;
-	uint32 RegistryRenderIndex = UINT32_MAX; // for fast earth from draw manager.
-	uint8 RenderLayerIndex = 64; // default layer is floor tile
+	u32 RegistryRenderIndex = UINT32_MAX; // for fast earth from draw manager.
+	u32 RenderLayerIndex = 64; // default layer is floor tile
 
 public:
 	ORenderComponent();
 	explicit ORenderComponent(const std::string& name);
-	explicit ORenderComponent(uint8 renderLayer);
-	ORenderComponent(uint8 renderLayer, const std::string& name);
-	ORenderComponent(uint8 renderLayer, const FVector2D& location);
-	ORenderComponent(uint8 renderLayer, const FVector2D& location, const std::string& name);
+	explicit ORenderComponent(u8 renderLayer);
+	ORenderComponent(u8 renderLayer, const std::string& name);
+	ORenderComponent(u8 renderLayer, const FVector2D& location);
+	ORenderComponent(u8 renderLayer, const FVector2D& location, const std::string& name);
 
 	virtual ~ORenderComponent() override;
 
@@ -42,16 +42,12 @@ public:
 		RenderAlignment = renderAlignment;
 	}
 
-	void SetRegistryRenderIndex(const uint32 index)
+	void SetRegistryRenderIndex(const u32 index)
 	{
-		if (index == UINT32_MAX)
-		{
-			return;
-		}
 		RegistryRenderIndex = index;
 	}
 
-	void SetRenderLayer(const uint8 renderLayer)
+	void SetRenderLayer(const u8 renderLayer)
 	{
 		RenderLayerIndex = renderLayer;
 	}
@@ -74,12 +70,12 @@ public:
 		return RenderAlignment;
 	}
 
-	uint32 GetRegistryRenderIndex() const
+	u32 GetRegistryRenderIndex() const
 	{
 		return RegistryRenderIndex;
 	}
 
-	uint8 GetRenderLayer() const
+	u8 GetRenderLayer() const
 	{
 		return RenderLayerIndex;
 	}

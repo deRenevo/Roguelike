@@ -13,7 +13,7 @@ class RRenderLayer : public OObject
 	bool bIsSortByDepthEveryFrame = false;
 	bool bIsSortByDepthWhenAdded = false;
 	bool bIsActiveLayer = false;
-	uint8 RenderLayerIndex = 0;
+	u8 RenderLayerIndex = 0;
 
 public:
 	virtual void Render(const FBox2D& cameraViewBox);
@@ -32,7 +32,7 @@ public:
 	void ClearAll();
 
 	//setters 
-	void SetRenderLayerIndex(const uint8 index)
+	void SetRenderLayerIndex(const u8 index)
 	{
 		RenderLayerIndex = index;
 	}
@@ -53,7 +53,7 @@ public:
 	}
 
 	//getters
-	uint8 GetRenderLayerIndex() const
+	u8 GetRenderLayerIndex() const
 	{
 		return RenderLayerIndex;
 	}

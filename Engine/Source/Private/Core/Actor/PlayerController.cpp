@@ -15,7 +15,7 @@ APlayerController::APlayerController(const FVector2D worldLocation) : APlayerCon
 
 }
 
-APlayerController::APlayerController(const FVector2D worldLocation, const std::string& name) : AActor(worldLocation, name)
+APlayerController::APlayerController(const FVector2D worldLocation, const std::string& name) : AActor(FActorSpawnParameters(worldLocation, name))
 {
 
 }

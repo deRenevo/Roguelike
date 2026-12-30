@@ -26,10 +26,11 @@ namespace
 
 	std::string ToUpper(std::string s)
 	{
-		std::ranges::transform(s, s.begin(), [](unsigned char c)
-		{
-			return static_cast<char>(std::toupper(c));
-		});
+		std::ranges::transform(s, s.begin(),
+			[](unsigned char c)
+			{
+				return static_cast<char>(std::toupper(c));
+			});
 
 		return s;
 	}
@@ -58,11 +59,8 @@ namespace
 
 	bool SameStyle(const FRichTextSegmentStyle& a, const FRichTextSegmentStyle& b)
 	{
-		return a.TextSize == b.TextSize &&
-			a.TextColor.r == b.TextColor.r &&
-			a.TextColor.g == b.TextColor.g &&
-			a.TextColor.b == b.TextColor.b &&
-			a.TextColor.a == b.TextColor.a;
+		return a.TextSize == b.TextSize && a.TextColor.r == b.TextColor.r && a.TextColor.g == b.TextColor.g &&
+			a.TextColor.b == b.TextColor.b && a.TextColor.a == b.TextColor.a;
 	}
 }
 
@@ -122,13 +120,9 @@ void WRichText::UpdateText(const std::string& Text)
 		{
 			std::size_t NextTagStart = Text.find('[', i);
 
-			if (NextTagStart == std::string::npos)
-				NextTagStart = Text.size();
+			if (NextTagStart == std::string::npos) NextTagStart = Text.size();
 
-			AppendText(
-				Text.substr(i, NextTagStart - i),
-				CurrentStyle
-			);
+			AppendText(Text.substr(i, NextTagStart - i), CurrentStyle);
 
 			i = NextTagStart;
 			continue;
@@ -138,10 +132,7 @@ void WRichText::UpdateText(const std::string& Text)
 
 		if (CloseBracket == std::string::npos)
 		{
-			AppendText(
-				Text.substr(i),
-				CurrentStyle
-			);
+			AppendText(Text.substr(i), CurrentStyle);
 
 			break;
 		}
@@ -155,10 +146,7 @@ void WRichText::UpdateText(const std::string& Text)
 		}
 		else
 		{
-			AppendText(
-				Text.substr(i, CloseBracket - i + 1),
-				CurrentStyle
-			);
+			AppendText(Text.substr(i, CloseBracket - i + 1), CurrentStyle);
 
 			i = CloseBracket + 1;
 		}
@@ -194,12 +182,11 @@ void WRichText::RebuildLayout()
 
 	FLayoutLine CurrentLine;
 
-	int32 LastTextSize = 0;
+	i32 LastTextSize = 0;
 
-	auto PushCurrentLine = [&](int32 DefaultHeight)
+	auto PushCurrentLine = [&](i32 DefaultHeight)
 	{
-		if (CurrentLine.Height == 0)
-			CurrentLine.Height = DefaultHeight;
+		if (CurrentLine.Height == 0) CurrentLine.Height = DefaultHeight;
 
 		CachedLayoutLines.push_back(std::move(CurrentLine));
 		CurrentLine = FLayoutLine();
@@ -209,8 +196,7 @@ void WRichText::RebuildLayout()
 	{
 		const FRichTextSegmentStyle& Segment = RichTextSegments[SegmentIndex];
 
-		if (Segment.Text.empty())
-			continue;
+		if (Segment.Text.empty()) continue;
 
 		LastTextSize = Segment.TextSize;
 
@@ -223,8 +209,7 @@ void WRichText::RebuildLayout()
 				PushCurrentLine(Segment.TextSize);
 			}
 
-			if (Lines[i].empty())
-				continue;
+			if (Lines[i].empty()) continue;
 
 			FLayoutPart Part;
 			Part.Text = Lines[i];
@@ -254,13 +239,9 @@ void WRichText::RebuildLayout()
 	bLayoutDirty = false;
 }
 
-void WRichText::AppendText(
-	const std::string& text,
-	const FRichTextSegmentStyle& style
-)
+void WRichText::AppendText(const std::string& text, const FRichTextSegmentStyle& style)
 {
-	if (text.empty())
-		return;
+	if (text.empty()) return;
 
 	if (!RichTextSegments.empty() && SameStyle(RichTextSegments.back(), style))
 	{
@@ -274,13 +255,9 @@ void WRichText::AppendText(
 	RichTextSegments.push_back(Segment);
 }
 
-bool WRichText::ApplyTag(
-	const std::string& tagText,
-	FRichTextSegmentStyle& currentStyle
-)
+bool WRichText::ApplyTag(const std::string& tagText, FRichTextSegmentStyle& currentStyle)
 {
-	if (tagText.empty())
-		return false;
+	if (tagText.empty()) return false;
 
 	std::vector<std::string> Parts;
 	std::string Current;
@@ -313,15 +290,11 @@ bool WRichText::ApplyTag(
 	return ParsedAnything;
 }
 
-bool WRichText::ApplyTagPart(
-	const std::string& tagPart,
-	FRichTextSegmentStyle& currentStyle
-)
+bool WRichText::ApplyTagPart(const std::string& tagPart, FRichTextSegmentStyle& currentStyle)
 {
 	std::string Part = Trim(tagPart);
 
-	if (Part.empty())
-		return false;
+	if (Part.empty()) return false;
 
 	const std::string UpperPart = ToUpper(Part);
 
@@ -330,11 +303,7 @@ bool WRichText::ApplyTagPart(
 	// [/]
 	// [Default]
 	// [Reset]
-	if (UpperPart == "/" ||
-		UpperPart == "DEFAULT" ||
-		UpperPart == "/DEFAULT" ||
-		UpperPart == "RESET" ||
-		UpperPart == "/RESET")
+	if (UpperPart == "/" || UpperPart == "DEFAULT" || UpperPart == "/DEFAULT" || UpperPart == "RESET" || UpperPart == "/RESET")
 	{
 		currentStyle = FRichTextSegmentStyle();
 		return true;
@@ -392,8 +361,7 @@ bool WRichText::ApplyTagPart(
 
 	ERichTag TagType = CheckTag(Key);
 
-	if (TagType == ERichTag::None)
-		return false;
+	if (TagType == ERichTag::None) return false;
 
 	if (TagType == ERichTag::Color)
 	{
@@ -417,7 +385,7 @@ bool WRichText::ApplyTagPart(
 			return true;
 		}
 
-		int32 NewSize;
+		i32 NewSize;
 
 		try
 		{
@@ -443,11 +411,9 @@ ERichTag WRichText::CheckTag(const std::string& tagText)
 {
 	const std::string Tag = ToUpper(tagText);
 
-	if (Tag == "COLOR" || Tag == "COLOUR")
-		return ERichTag::Color;
+	if (Tag == "COLOR" || Tag == "COLOUR") return ERichTag::Color;
 
-	if (Tag == "SIZE" || Tag == "FONTSIZE")
-		return ERichTag::Size;
+	if (Tag == "SIZE" || Tag == "FONTSIZE") return ERichTag::Size;
 
 	return ERichTag::None;
 }
@@ -492,20 +458,19 @@ void WRichText::Draw()
 
 	ValidateLayout();
 
-	if (CachedLayoutLines.empty())
-		return;
+	if (CachedLayoutLines.empty()) return;
 
-	int32 ContainerWidth = CachedMaxLineWidth;
+	i32 ContainerWidth = CachedMaxLineWidth;
 
 	FVector2D WorldPosition = GetWorldWidgetLocationWithAlignment();
 
-	const int32 StartX = static_cast<int32>(WorldPosition.X);
-	int32 StartY = static_cast<int32>(WorldPosition.Y);
-	int32 Y = StartY;
+	const i32 StartX = static_cast<i32>(WorldPosition.X);
+	i32 StartY = static_cast<i32>(WorldPosition.Y);
+	i32 Y = StartY;
 
 	for (const FLayoutLine& Line : CachedLayoutLines)
 	{
-		int32 X = StartX;
+		i32 X = StartX;
 
 		switch (RichTextStyle.HorizontalAlignment)
 		{
@@ -522,19 +487,17 @@ void WRichText::Draw()
 			break;
 		}
 
-		if (X < StartX)
-			X = StartX;
+		if (X < StartX) X = StartX;
 
-		const int32 LineHeight = Line.Height;
+		const i32 LineHeight = Line.Height;
 
 		for (const FLayoutPart& Part : Line.Parts)
 		{
-			if (Part.SegmentIndex >= RichTextSegments.size())
-				continue;
+			if (Part.SegmentIndex >= RichTextSegments.size()) continue;
 
 			const FRichTextSegmentStyle& Segment = RichTextSegments[Part.SegmentIndex];
 
-			int32 OffsetY = 0;
+			i32 OffsetY = 0;
 
 			switch (RichTextStyle.VerticalAlignment)
 			{
@@ -551,13 +514,7 @@ void WRichText::Draw()
 				break;
 			}
 
-			DrawText(
-				Part.Text.c_str(),
-				X,
-				Y + OffsetY,
-				Part.TextSize,
-				Segment.TextColor
-			);
+			DrawText(Part.Text.c_str(), X, Y + OffsetY, Part.TextSize, Segment.TextColor);
 
 			X += Part.Width;
 		}
@@ -580,7 +537,7 @@ FVector2D WRichText::AutoSize()
 		return Size;
 	}
 
-	int32 TotalHeight = 0;
+	i32 TotalHeight = 0;
 
 	for (std::size_t i = 0; i < CachedLayoutLines.size(); ++i)
 	{
@@ -592,8 +549,7 @@ FVector2D WRichText::AutoSize()
 		}
 	}
 
-	if (TotalHeight < 0)
-		TotalHeight = 0;
+	if (TotalHeight < 0) TotalHeight = 0;
 
 	return FVector2D(static_cast<float>(CachedMaxLineWidth), static_cast<float>(TotalHeight));
 }

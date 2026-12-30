@@ -4,19 +4,19 @@
 
 #include "Core/Math/CollisionMath.h"
 
-OAnimationComponent::OAnimationComponent() : OAnimationComponent(static_cast<uint8>(64), "AnimationComponent")
+OAnimationComponent::OAnimationComponent() : OAnimationComponent(static_cast<u8>(64), "AnimationComponent")
 {
 }
 
-OAnimationComponent::OAnimationComponent(const std::string& name) : OAnimationComponent(static_cast<uint8>(64), name)
+OAnimationComponent::OAnimationComponent(const std::string& name) : OAnimationComponent(static_cast<u8>(64), name)
 {
 }
 
-OAnimationComponent::OAnimationComponent(const uint8 layer) : OAnimationComponent(layer, "AnimationComponent")
+OAnimationComponent::OAnimationComponent(const u8 layer) : OAnimationComponent(layer, "AnimationComponent")
 {
 }
 
-OAnimationComponent::OAnimationComponent(const uint8 layer, const std::string& name) : ORenderComponent(layer, name)
+OAnimationComponent::OAnimationComponent(const u8 layer, const std::string& name) : ORenderComponent(layer, name)
 {
 }
 
@@ -49,7 +49,7 @@ void OAnimationComponent::Render(const FBox2D& cameraViewBox)
 		return;
 	}
 
-	DrawTextureRec(*Texture, AnimationClip->GetFrameBox(CorrectFrameCount),
+	DrawTextureRec(*Texture, AnimationClip->GetFrameBox(CorrectFrameCount).ToRectangle(),
 		GetWorldLocation() + GetRenderAlignment(), WHITE); // if needing mirror update to fn DrawTexturePro() <- RayLib
 }
 
@@ -74,7 +74,7 @@ void OAnimationComponent::Tick(const float deltaTime)
 	}
 }
 
-void OAnimationComponent::LoadTexture(const std::string& path, const uint8 countFrame, const float animationUpdateTime = .1f)
+void OAnimationComponent::LoadTexture(const std::string& path, const u8 countFrame, const float animationUpdateTime = .1f)
 {
 	if (AnimationHandle.IsValid())
 	{
